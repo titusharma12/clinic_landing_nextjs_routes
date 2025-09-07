@@ -12,10 +12,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { RadioGroup, RadioGroupItem } from './ui/radio-group'
 import { Calendar as CalendarComponent } from './ui/calendar'
 import { ImageWithFallback } from './figma/ImageWithFallback'
+import { useRouter } from 'next/navigation'
 
-interface ConsultationPageProps {
-  navigate: (path: string) => void
-}
+
 
 interface FormData {
   consultationType: 'online' | 'in-person' | ''
@@ -44,8 +43,9 @@ interface FormData {
   }
 }
 
-const ConsultationPage: React.FC<ConsultationPageProps> = ({ navigate }) => {
+const ConsultationPage = () => {
   const [currentStep, setCurrentStep] = useState(1)
+  const router = useRouter();
   const [formData, setFormData] = useState<FormData>({
     consultationType: '',
     doctor: '',
@@ -174,7 +174,7 @@ const ConsultationPage: React.FC<ConsultationPageProps> = ({ navigate }) => {
     console.log('Booking submitted:', formData)
     // You can add API call here
     alert('Consultation booked successfully! You will receive a confirmation email shortly.')
-    navigate('/')
+    router.push('/')
   }
 
   const isStepValid = (step: number) => {
@@ -202,7 +202,7 @@ const ConsultationPage: React.FC<ConsultationPageProps> = ({ navigate }) => {
           >
             <Button 
               variant="outline" 
-              onClick={() => navigate('/')}
+              onClick={() => router.push('/')}
               className="flex items-center space-x-2"
             >
               <ArrowLeft className="w-4 h-4" />

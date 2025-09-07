@@ -1,5 +1,5 @@
 'use client'
-import React, { useState } from 'react'
+import React, { Suspense, useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowLeft, Phone, Calendar, Award, BookOpen, Heart, Star, CheckCircle, Clock, Users, Mail, MapPin, Video, MessageCircle, Stethoscope, Brain, Shield, Globe, Target, TrendingUp, Eye } from 'lucide-react'
 import Navigation from './Navigation'
@@ -10,15 +10,13 @@ import { Badge } from './ui/badge'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs'
 import { ImageWithFallback } from './figma/ImageWithFallback'
 import { doctorsData } from './data/doctors'
-import { useSearchParams } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 
-interface DoctorPageProps {
-  navigate: (path: string) => void
-  params?: { doctorId: string }
-}
 
-const DoctorPage: React.FC<DoctorPageProps> = ({ navigate, params }) => {
+
+const Doctor = () => {
   const [activeTab, setActiveTab] = useState('overview')
+  const router = useRouter();
   
   // Extract doctorId from URL or params
   const params2 = useSearchParams();
@@ -33,12 +31,12 @@ const DoctorPage: React.FC<DoctorPageProps> = ({ navigate, params }) => {
   if (!doctor) {
     return (
       <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-300">
-        <Navigation navigate={navigate} />
+        <Navigation  />
         <div className="pt-32 pb-16">
           <div className="max-w-4xl mx-auto px-4 text-center">
             <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">Doctor Not Found</h1>
             <p className="text-gray-600 dark:text-gray-300 mb-8">The doctor profile you're looking for doesn't exist.</p>
-            <Button onClick={() => navigate('/')} className="bg-emerald-600 hover:bg-emerald-700">
+            <Button onClick={() => router.push('/')} className="bg-emerald-600 hover:bg-emerald-700">
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to Home
             </Button>
@@ -79,7 +77,7 @@ const DoctorPage: React.FC<DoctorPageProps> = ({ navigate, params }) => {
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-300">
-      <Navigation navigate={navigate} />
+      <Navigation  />
       
       <main className="pt-32 pb-16">
         <div className="max-w-7xl mx-auto px-4">
@@ -91,7 +89,7 @@ const DoctorPage: React.FC<DoctorPageProps> = ({ navigate, params }) => {
           >
             <Button 
               variant="outline" 
-              onClick={() => navigate('/')}
+              onClick={() => router.push('/')}
               className="border-emerald-200 dark:border-emerald-700 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-900/50 transition-all duration-300"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
@@ -170,7 +168,7 @@ const DoctorPage: React.FC<DoctorPageProps> = ({ navigate, params }) => {
                     {/* Action Buttons */}
                     <div className="flex flex-wrap gap-4">
                       <Button 
-                        onClick={() => navigate('/consultation')}
+                        onClick={() => router.push('/consultation')}
                         className="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white px-8 py-3 text-lg rounded-full shadow-lg hover:shadow-xl transition-all duration-300"
                       >
                         <Calendar className="w-5 h-5 mr-3" />
@@ -449,7 +447,7 @@ const DoctorPage: React.FC<DoctorPageProps> = ({ navigate, params }) => {
                 </p>
                 <div className="flex flex-wrap justify-center gap-6">
                   <Button 
-                    onClick={() => navigate('/consultation')}
+                    onClick={() => router.push('/consultation')}
                     className="bg-white text-emerald-700 hover:bg-emerald-50 px-8 py-4 text-lg rounded-full font-semibold shadow-xl hover:shadow-2xl transition-all duration-300"
                   >
                     <Calendar className="w-6 h-6 mr-3" />
@@ -470,9 +468,15 @@ const DoctorPage: React.FC<DoctorPageProps> = ({ navigate, params }) => {
         </div>
       </main>
 
-      <Footer navigate={navigate} />
+      <Footer  />
     </div>
   )
 }
 
-export default DoctorPage
+export function DoctorPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <Doctor />
+    </Suspense>
+  );
+}

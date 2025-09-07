@@ -30,7 +30,6 @@ export function Calendar({
         props.disabled ??
         (disablePast ? (date: Date) => date < today : undefined)
       }
-      
       classNames={{
         months: 'flex flex-col sm:flex-row gap-4',
         month: 'space-y-4 w-full',
@@ -51,11 +50,27 @@ export function Calendar({
         ...classNames,
       }}
       components={{
-        IconLeft: ({ className, ...props }) => (
-          <ChevronLeft className={cn('h-4 w-4', className)} {...props} />
+        PreviousMonthButton: (props) => (
+          <button
+            {...props}
+            className={cn(
+              buttonVariants({ variant: 'outline' }),
+              'h-7 w-7 p-0'
+            )}
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
         ),
-        IconRight: ({ className, ...props }) => (
-          <ChevronRight className={cn('h-4 w-4', className)} {...props} />
+        NextMonthButton: (props) => (
+          <button
+            {...props}
+            className={cn(
+              buttonVariants({ variant: 'outline' }),
+              'h-7 w-7 p-0'
+            )}
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
         ),
         ...components,
       }}

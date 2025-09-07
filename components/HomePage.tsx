@@ -17,11 +17,9 @@ import { doctorsData } from './data/doctors'
 import { stats, whyChooseUsReasons, chronicConditions, neurodevelopmentalConditions } from './data/homePageData'
 import { consultationSteps, clinicLocations } from './data/consultationData'
 import { useRouter } from 'next/navigation'
-interface HomePageProps {
-  navigate: (path: string) => void
-}
 
-const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
+
+const HomePage = () => {
   const router = useRouter();
   const [selectedDoctor, setSelectedDoctor] = useState<any>(null)
   const [isDoctorDetailOpen, setIsDoctorDetailOpen] = useState(false)
@@ -88,7 +86,7 @@ const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white dark:from-gray-900 dark:to-gray-800 transition-colors duration-300">
-      <Navigation navigate={navigate} />
+      <Navigation  />
       
       <main className="pt-0">
         <HeroCarousel />
@@ -404,7 +402,7 @@ const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
 
                         <div className="flex flex-wrap gap-3">
                           <Button 
-                            onClick={() => navigate('/consultation')}
+                            onClick={() => router.push('/consultation')}
                             className="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-full flex-1"
                           >
                             <Calendar className="w-4 h-4 mr-2" />
@@ -601,7 +599,7 @@ const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
                       <motion.button
                         whileHover={{ scale: 1.05, y: -2 }}
                         whileTap={{ scale: 0.95 }}
-                        onClick={() => navigate('/autism')}
+                        onClick={() => router.push('/autism')}
                         className="bg-white text-blue-700 px-6 py-3 rounded-full font-semibold hover:bg-blue-50 transition-all shadow-lg flex items-center space-x-2"
                       >
                         <Brain className="w-5 h-5" />
@@ -611,7 +609,7 @@ const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
                       <motion.button
                         whileHover={{ scale: 1.05, y: -2 }}
                         whileTap={{ scale: 0.95 }}
-                        onClick={() => navigate('/consultation')}
+                        onClick={() => router.push('/consultation')}
                         className="border-2 border-white text-white px-6 py-3 rounded-full font-semibold hover:bg-white/10 transition-all flex items-center space-x-2"
                       >
                         <Calendar className="w-5 h-5" />
@@ -940,7 +938,7 @@ const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
                     
                     <div className="flex flex-wrap justify-center gap-6">
                       <Button 
-                        onClick={() => navigate('/consultation')}
+                        onClick={() => router.push('/consultation')}
                         className="bg-white text-blue-700 hover:bg-blue-50 px-10 py-4 text-lg rounded-full font-semibold shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center space-x-3"
                       >
                         <Calendar className="w-6 h-6" />
@@ -1120,7 +1118,7 @@ const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
 
                 <div className="flex flex-wrap justify-center gap-6">
                   <Button 
-                    onClick={() => navigate('/consultation')}
+                    onClick={() => router.push('/consultation')}
                     className="bg-white text-emerald-700 hover:bg-emerald-50 px-8 py-4 text-lg rounded-full font-semibold shadow-xl hover:shadow-2xl transition-all duration-300"
                   >
                     <Calendar className="w-6 h-6 mr-3" />
@@ -1141,7 +1139,7 @@ const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
         </motion.div>
       </main>
 
-      <Footer navigate={navigate} />
+
 
       {/* Doctor Detail Modal */}
       <DoctorDetail 

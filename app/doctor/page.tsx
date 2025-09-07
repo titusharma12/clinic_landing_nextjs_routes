@@ -1,4 +1,5 @@
-import DoctorPage from "../../components/DoctorPage";
+import { DoctorPage } from "../../components/DoctorPage";
+
 
 
 export default function Doctor() {

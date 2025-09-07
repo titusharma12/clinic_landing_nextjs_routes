@@ -5,13 +5,13 @@ import { Phone, Mail, MapPin, Clock, Facebook, Twitter, Instagram, Youtube, Stet
 import { Button } from './ui/button'
 import { Card, CardContent } from './ui/card'
 import { Input } from './ui/input'
+import { useRouter } from 'next/navigation'
 
-interface FooterProps {
-  navigate: (path: string) => void
-}
 
-const Footer: React.FC<FooterProps> = ({ navigate }) => {
+
+const Footer =()  => {
   const currentYear = new Date().getFullYear()
+  const router = useRouter();
 
   const quickLinks = [
     { name: 'Home', path: '/' },
@@ -197,7 +197,7 @@ const Footer: React.FC<FooterProps> = ({ navigate }) => {
               {quickLinks.map((link, index) => (
                 <li key={index}>
                   <motion.button
-                    onClick={() => navigate(link.path)}
+                    onClick={() => router.push(link.path)}
                     whileHover={{ x: 5 }}
                     className="flex items-center space-x-2 text-gray-300 hover:text-emerald-400 transition-colors duration-300 group"
                   >
@@ -259,7 +259,7 @@ const Footer: React.FC<FooterProps> = ({ navigate }) => {
                     </div>
 
                     <Button 
-                      onClick={() => navigate('/consultation')}
+                      onClick={() => router.push('/consultation')}
                       className="w-full mt-4 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-sm py-2 rounded-lg transition-all duration-300"
                     >
                       Book Appointment

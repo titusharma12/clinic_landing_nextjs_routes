@@ -7,6 +7,7 @@ import Footer from './Footer'
 import { Button } from './ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
 import { ImageWithFallback } from './figma/ImageWithFallback'
+import { useRouter } from 'next/navigation'
 
 interface AutismPageProps {
   navigate: (path: string) => void
@@ -352,13 +353,14 @@ const successStories = [
   }
 ]
 
-const AutismPage: React.FC<AutismPageProps> = ({ navigate }) => {
+const AutismPage = () => {
   const [selectedBrainArea, setSelectedBrainArea] = useState<number | null>(null)
   const [openFAQ, setOpenFAQ] = useState<number | null>(null)
+  const router = useRouter();
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-300">
-      <Navigation navigate={navigate} />
+      <Navigation  />
       
       <main className="pt-32 pb-16">
         <div className="max-w-7xl mx-auto px-4">
@@ -370,7 +372,7 @@ const AutismPage: React.FC<AutismPageProps> = ({ navigate }) => {
           >
             <Button 
               variant="outline" 
-              onClick={() => navigate('/')}
+              onClick={() => router.push('/')}
               className="flex items-center space-x-2 border-emerald-200 dark:border-emerald-700 hover:bg-emerald-50 dark:hover:bg-emerald-900/50 text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 transition-all duration-300"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -405,7 +407,7 @@ const AutismPage: React.FC<AutismPageProps> = ({ navigate }) => {
               <motion.button
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
-                onClick={() => navigate('/consultation')}
+                onClick={() => router.push('/consultation')}
                 className="bg-gradient-to-r from-emerald-600 to-teal-700 text-white px-10 py-4 rounded-full font-semibold text-lg shadow-2xl hover:shadow-emerald-500/25 transition-all flex items-center space-x-3 border border-emerald-500/20"
               >
                 <Zap className="w-6 h-6" />
@@ -773,7 +775,7 @@ const AutismPage: React.FC<AutismPageProps> = ({ navigate }) => {
                           <div className="mt-8 pt-6 border-t border-gray-200 dark:border-gray-600">
                             <div className="flex flex-wrap gap-4">
                               <Button 
-                                onClick={() => navigate('/consultation')}
+                                onClick={() => router.push('/consultation')}
                                 className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-full"
                               >
                                 <Calendar className="w-5 h-5 mr-2" />
@@ -1268,7 +1270,7 @@ const AutismPage: React.FC<AutismPageProps> = ({ navigate }) => {
                   <motion.button
                     whileHover={{ scale: 1.05, y: -2 }}
                     whileTap={{ scale: 0.95 }}
-                    onClick={() => navigate('/consultation')}
+                    onClick={() => router.push('/consultation')}
                     className="bg-white text-emerald-700 px-12 py-5 rounded-full font-semibold text-lg shadow-2xl hover:shadow-white/25 transition-all flex items-center space-x-3"
                   >
                     <Calendar className="w-6 h-6" />
@@ -1321,7 +1323,7 @@ const AutismPage: React.FC<AutismPageProps> = ({ navigate }) => {
         </div>
       </main>
 
-      <Footer navigate={navigate} />
+      <Footer  />
     </div>
   )
 }

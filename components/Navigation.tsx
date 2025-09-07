@@ -6,11 +6,11 @@ import ThemeToggle from './ThemeToggle'
 import { useTheme } from './ThemeProvider'
 import  { useRouter } from 'next/navigation'
 
-interface NavigationProps {
-  navigate?: (path: string) => void
-}
+// interface NavigationProps {
+//   navigate?: (path: string) => void
+// }
 
-const Navigation: React.FC<NavigationProps> = ({ navigate }) => {
+const Navigation = () => {
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -37,7 +37,7 @@ const Navigation: React.FC<NavigationProps> = ({ navigate }) => {
   }
 
   const handleNavigation = (path: string) => {
-    if (navigate) {
+    if (path) {
      router.push(path)
     }
     setIsOpen(false)
